@@ -18,6 +18,9 @@ function checkLogin() {
         msg.className = "msg bad";
     }
 }
+document.getElementById("password").addEventListener("keydown", function (e) {
+    if (e.key === "Enter") checkLogin();
+});
 
 function logout() {
     document.getElementById("regPage").classList.add("hidden");
@@ -25,20 +28,23 @@ function logout() {
     document.getElementById("username").value = "";
     document.getElementById("password").value = "";
     document.getElementById("loginMsg").textContent = "";
+    document.getElementById("loginMsg").className = "msg";
     clearAll();
 }
 function setErr(id, text) {
     document.getElementById(id).textContent = text;
-    return text === "";          // true when there is no error
+    return text === "";        
 }
 
 function clearAll() {
     document.querySelectorAll(".err").forEach(e => e.textContent = "");
-    document.getElementById("regMsg").textContent = "";
+    const msg = document.getElementById("regMsg");
+    msg.textContent = "";
+    msg.className = "msg";
 }
 
 function registerStudent(event) {
-    event.preventDefault();   
+    event.preventDefault();
 
     const name    = document.getElementById("sname").value.trim();
     const email   = document.getElementById("email").value.trim();
@@ -47,7 +53,6 @@ function registerStudent(event) {
     const dob     = document.getElementById("dob").value;
     const gender  = document.getElementById("gender").value;
     const dept    = document.getElementById("dept").value;
-    const ev      = document.getElementById("event").value;
     const address = document.getElementById("address").value.trim();
 
     let ok = true;
@@ -66,8 +71,8 @@ function registerStudent(event) {
         msg.className = "msg ok";
         document.getElementById("regForm").reset();
     } else {
-        msg.textContent = "Please eneter the valid username or password";
-        msg.className = "";
+        msg.textContent = "Please fix the errors above";
+        msg.className = "msg bad";
     }
     return false;
 }
